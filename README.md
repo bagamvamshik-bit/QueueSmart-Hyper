@@ -34,14 +34,14 @@ Manual queues can cause overcrowding, unclear token positions, duplicate records
 
 ## Technology Stack
 
-| Area | Technology |
-|---|---|
-| Frontend | React 18, Vite, Socket.IO Client, qrcode.react |
-| Backend | Node.js, Express |
-| Database | MongoDB, Mongoose |
-| Authentication | JSON Web Tokens, bcryptjs |
-| Real-time updates | Socket.IO |
-| Backend tests | Node.js `node:test` |
+| Area              | Technology                                     |
+| ----------------- | ---------------------------------------------- |
+| Frontend          | React 18, Vite, Socket.IO Client, qrcode.react |
+| Backend           | Node.js, Express                               |
+| Database          | MongoDB, Mongoose                              |
+| Authentication    | JSON Web Tokens, bcryptjs                      |
+| Real-time updates | Socket.IO                                      |
+| Backend tests     | Node.js `node:test`                            |
 
 ## System Architecture
 
@@ -132,15 +132,15 @@ RESET_ADMIN_PASSWORD=false
 
 Environment requirements:
 
-| Variable | Requirement |
-|---|---|
-| `MONGO_URI` | MongoDB connection string. |
-| `PORT` | Backend listening port. Defaults to `5000` when omitted. |
-| `CLIENT_ORIGIN` | Frontend origin allowed by CORS. Defaults to `http://localhost:5173`. |
-| `JWT_SECRET` | At least 32 characters and must not be the example placeholder. |
-| `ADMIN_EMAIL` | Email address for the seeded or existing administrator. |
-| `ADMIN_PASSWORD` | 8–72 bytes and must not be the example placeholder. |
-| `EMPLOYEE_INVITE_CODE` | At least 16 characters and must not be the example placeholder. |
+| Variable               | Requirement                                                                              |
+| ---------------------- | ---------------------------------------------------------------------------------------- |
+| `MONGO_URI`            | MongoDB connection string.                                                               |
+| `PORT`                 | Backend listening port. Defaults to `5000` when omitted.                                 |
+| `CLIENT_ORIGIN`        | Frontend origin allowed by CORS. Defaults to `http://localhost:5173`.                    |
+| `JWT_SECRET`           | At least 32 characters and must not be the example placeholder.                          |
+| `ADMIN_EMAIL`          | Email address for the seeded or existing administrator.                                  |
+| `ADMIN_PASSWORD`       | 8–72 bytes and must not be the example placeholder.                                      |
+| `EMPLOYEE_INVITE_CODE` | At least 16 characters and must not be the example placeholder.                          |
 | `RESET_ADMIN_PASSWORD` | Optional; set to `true` to synchronize the configured administrator password at startup. |
 
 Keep actual secrets only in `backend\.env`. The `.env` files are excluded by `.gitignore`.
@@ -181,28 +181,28 @@ Open `http://localhost:5173` unless Vite reports a different local port.
 
 The root and health endpoints do not require authentication. Other routes marked `Authenticated` require a JWT bearer token.
 
-| Method | Endpoint | Access | Purpose |
-|---|---|---|---|
-| `GET` | `/` | Public | Application status response. |
-| `GET` | `/api/health` | Public | API health response. |
-| `POST` | `/api/register` | Public | Register a customer. |
-| `POST` | `/api/register/employee` | Public | Submit an employee registration request. |
-| `POST` | `/api/login` | Public | Login and receive a JWT session. |
-| `POST` | `/api/employees` | Admin | Create an approved employee account. |
-| `GET` | `/api/admin/employee-requests` | Admin | List employee registration requests. |
-| `PATCH` | `/api/admin/employee-requests/:id` | Admin | Approve or reject an employee. |
-| `GET` | `/api/services` | Public | List enabled services. |
-| `GET` | `/api/admin/services` | Admin | List all services. |
-| `POST` | `/api/services` | Admin | Create a service. |
-| `PATCH` | `/api/services/:id` | Admin | Enable or disable a service. |
-| `GET` | `/api/queue` | Authenticated | List active tickets and queue estimates. |
-| `GET` | `/api/history` | Authenticated | List customer history or staff-wide history. |
-| `POST` | `/api/tickets` | Customer | Generate a token for an enabled service. |
-| `POST` | `/api/counters` | Admin | Create a service counter. |
-| `GET` | `/api/counters` | Authenticated | List counters. |
-| `POST` | `/api/counters/:id/next` | Employee or admin | Call the next waiting ticket to a counter. |
-| `PATCH` | `/api/tickets/:id` | Customer, employee, or admin | Cancel, complete, or skip a ticket. |
-| `GET` | `/api/analytics` | Admin | Get service-level ticket analytics. |
+| Method  | Endpoint                           | Access                       | Purpose                                      |
+| ------- | ---------------------------------- | ---------------------------- | -------------------------------------------- |
+| `GET`   | `/`                                | Public                       | Application status response.                 |
+| `GET`   | `/api/health`                      | Public                       | API health response.                         |
+| `POST`  | `/api/register`                    | Public                       | Register a customer.                         |
+| `POST`  | `/api/register/employee`           | Public                       | Submit an employee registration request.     |
+| `POST`  | `/api/login`                       | Public                       | Login and receive a JWT session.             |
+| `POST`  | `/api/employees`                   | Admin                        | Create an approved employee account.         |
+| `GET`   | `/api/admin/employee-requests`     | Admin                        | List employee registration requests.         |
+| `PATCH` | `/api/admin/employee-requests/:id` | Admin                        | Approve or reject an employee.               |
+| `GET`   | `/api/services`                    | Public                       | List enabled services.                       |
+| `GET`   | `/api/admin/services`              | Admin                        | List all services.                           |
+| `POST`  | `/api/services`                    | Admin                        | Create a service.                            |
+| `PATCH` | `/api/services/:id`                | Admin                        | Enable or disable a service.                 |
+| `GET`   | `/api/queue`                       | Authenticated                | List active tickets and queue estimates.     |
+| `GET`   | `/api/history`                     | Authenticated                | List customer history or staff-wide history. |
+| `POST`  | `/api/tickets`                     | Customer                     | Generate a token for an enabled service.     |
+| `POST`  | `/api/counters`                    | Admin                        | Create a service counter.                    |
+| `GET`   | `/api/counters`                    | Authenticated                | List counters.                               |
+| `POST`  | `/api/counters/:id/next`           | Employee or admin            | Call the next waiting ticket to a counter.   |
+| `PATCH` | `/api/tickets/:id`                 | Customer, employee, or admin | Cancel, complete, or skip a ticket.          |
+| `GET`   | `/api/analytics`                   | Admin                        | Get service-level ticket analytics.          |
 
 All authenticated API requests use:
 
@@ -302,10 +302,10 @@ npm test
 Complete backend suite result from the verified run:
 
 | Result | Count |
-|---|---:|
-| Passed | 11 |
-| Failed | 0 |
-| Total | 11 |
+| ------ | ----: |
+| Passed |    11 |
+| Failed |     0 |
+| Total  |    11 |
 
 Tests cover queue ETA calculations, invalid and negative queue inputs, safe counter counts, valid and invalid completion timestamps, and FIFO waiting-ticket ordering without mutating input.
 
@@ -427,3 +427,30 @@ Screenshot not yet supplied.
 ```text
 Screenshot not yet supplied.
 ```
+
+## Known Limitations
+
+- Estimated waiting times may differ from actual service times.
+- Login rate limiting uses in-memory storage and resets when the backend restarts.
+- Multi-instance deployment requires a shared rate-limiting mechanism such as Redis.
+- Real-time queue updates depend on an active network connection.
+- Final regression testing after the latest improvements is pending.
+
+## Independent Developer Verification
+
+The developer manually verified the following workflows:
+
+- Customer registration and login.
+- Employee registration and login.
+- Administrator login.
+- Employee approval and rejection.
+- Token generation and queue management.
+- MongoDB data storage.
+- Backend API status response.
+- GitHub repository contents.
+
+Code0 reported 11 automated tests passing with zero failures
+and a successful frontend production build.
+
+Final manual regression testing and deployed application
+verification are pending.
