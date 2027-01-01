@@ -1,0 +1,1 @@
+const test=require('node:test');const assert=require('node:assert/strict');const {estimate}=require('./queue');test('available counter',()=>assert.equal(estimate(0,1),0));test('two busy counters',()=>assert.equal(estimate(0,2),5));test('four ahead',()=>assert.equal(estimate(4,2),15));test('three counters',()=>assert.equal(estimate(3,3,4,3),8));

@@ -1,0 +1,664 @@
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  background: #eef3f7;
+  color: #172b40;
+  font:
+    16px system-ui,
+    sans-serif;
+}
+main {
+  max-width: 1050px;
+  margin: auto;
+  padding: 24px;
+}
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  background: #123d50;
+  color: white;
+  padding: 24px;
+  border-radius: 16px;
+}
+h1,
+h2,
+h3,
+p {
+  margin: 8px 0 16px;
+}
+header h1 {
+  font-size: 36px;
+}
+small {
+  letter-spacing: 1px;
+}
+article {
+  background: white;
+  padding: 22px;
+  border: 1px solid #dbe5eb;
+  border-radius: 14px;
+  margin: 16px 0;
+}
+.stats,
+.columns {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+.stats {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+.stats article {
+  margin-bottom: 0;
+}
+button {
+  background: #087e83;
+  color: white;
+  border: 0;
+  border-radius: 8px;
+  padding: 12px 16px;
+  cursor: pointer;
+  margin: 4px;
+}
+button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+label {
+  display: block;
+  margin: 12px 0;
+}
+input,
+select {
+  display: block;
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #b6c9d3;
+  border-radius: 8px;
+  margin-top: 6px;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+}
+td,
+th {
+  padding: 12px;
+  border-bottom: 1px solid #e0e8ee;
+}
+.scroll {
+  overflow: auto;
+}
+.error {
+  color: #a12020;
+  background: #ffe8e8;
+  padding: 12px;
+}
+@media (max-width: 650px) {
+  header {
+    display: block;
+  }
+  .stats {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .columns {
+    grid-template-columns: 1fr;
+  }
+  main {
+    padding: 12px;
+  }
+}
+
+/* QueueSmart Authentication Layout */
+
+.auth-layout {
+  display: flex;
+  min-height: 100vh;
+  width: 100%;
+  background: #f0f4f8;
+}
+
+.auth-sidebar {
+  width: 300px;
+  flex-shrink: 0;
+  background: #102e40;
+  color: white;
+  padding: 35px 24px;
+  display: flex;
+  flex-direction: column;
+}
+
+.brand {
+  margin-bottom: 40px;
+}
+
+.brand-logo {
+  width: 55px;
+  height: 55px;
+  background: #087e83;
+  color: white;
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 30px;
+  font-weight: bold;
+  margin-bottom: 15px;
+}
+
+.brand h2 {
+  font-size: 27px;
+  margin-bottom: 8px;
+}
+
+.brand p {
+  font-size: 14px;
+  color: #b9cdd8;
+}
+
+.portal-label {
+  color: #a9bfcc;
+  font-size: 11px;
+  letter-spacing: 1.5px;
+  margin-bottom: 18px;
+}
+
+.portal-navigation {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.portal-button {
+  width: 100%;
+  text-align: left;
+  background: transparent;
+  color: #dce8ee;
+  border: none;
+  padding: 16px;
+  margin: 0;
+  font-size: 15px;
+  border-radius: 8px;
+  transition: background 0.2s;
+}
+
+.portal-button:hover {
+  background: #20475b;
+}
+
+.portal-button.active {
+  background: #087e83;
+  color: white;
+  font-weight: 600;
+}
+
+.sidebar-footer {
+  margin-top: auto;
+  padding-top: 40px;
+  color: #a9bfcc;
+  font-size: 12px;
+}
+
+.auth-content {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 40px;
+}
+
+.auth-card {
+  background: white;
+  width: 100%;
+  max-width: 470px;
+  padding: 40px;
+  border-radius: 18px;
+  box-shadow: 0 10px 40px rgba(16, 46, 64, 0.08);
+}
+
+.auth-avatar {
+  width: 65px;
+  height: 65px;
+  background: #e1f4f3;
+  color: #087e83;
+  border-radius: 50%;
+  margin: 0 auto 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 28px;
+  font-weight: bold;
+}
+
+.auth-card h1 {
+  font-size: 27px;
+  text-align: center;
+  color: #102e40;
+}
+
+.auth-subtitle {
+  text-align: center;
+  color: #64748b;
+  font-size: 14px;
+  margin-bottom: 30px;
+}
+
+.auth-card label {
+  font-size: 14px;
+  font-weight: 500;
+  margin-bottom: 18px;
+}
+
+.auth-card input {
+  width: 100%;
+  padding: 14px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  font-size: 14px;
+  outline: none;
+  margin-top: 8px;
+}
+
+.auth-card input:focus {
+  border-color: #087e83;
+  box-shadow: 0 0 0 3px rgba(8, 126, 131, 0.1);
+}
+
+.auth-submit {
+  width: 100%;
+  background: #087e83;
+  color: white;
+  padding: 15px;
+  border: none;
+  border-radius: 8px;
+  margin: 10px 0 0;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.auth-submit:hover {
+  background: #06686c;
+}
+
+@media (max-width: 768px) {
+  .auth-layout {
+    flex-direction: column;
+  }
+
+  .auth-sidebar {
+    width: 100%;
+    padding: 20px;
+  }
+
+  .brand {
+    margin-bottom: 20px;
+  }
+
+  .portal-navigation {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .sidebar-footer {
+    display: none;
+  }
+
+  .auth-content {
+    padding: 20px;
+  }
+
+  .auth-card {
+    padding: 25px;
+  }
+}
+
+/* ===================================
+   QUEUESMART AUTHENTICATION DESIGN
+=================================== */
+
+.auth-layout,
+.auth-layout * {
+  box-sizing: border-box;
+}
+
+.auth-layout {
+  display: flex;
+  width: 100%;
+  min-height: 100vh;
+  background: #f0f4f8;
+  font-family: Arial, sans-serif;
+}
+
+/* Left sidebar */
+
+.auth-sidebar {
+  width: 300px;
+  flex-shrink: 0;
+  background: #102e40;
+  color: #ffffff;
+  padding: 35px 24px;
+  display: flex;
+  flex-direction: column;
+}
+
+.auth-layout .brand {
+  margin-bottom: 40px;
+}
+
+.brand-logo {
+  width: 55px;
+  height: 55px;
+  background: #087e83;
+  color: white;
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 30px;
+  font-weight: bold;
+  margin-bottom: 15px;
+}
+
+.auth-layout .brand h2 {
+  color: white;
+  font-size: 27px;
+  margin: 0 0 8px;
+}
+
+.auth-layout .brand p {
+  color: #b9cdd8;
+  font-size: 14px;
+}
+
+.portal-label {
+  color: #a9bfcc;
+  font-size: 11px;
+  letter-spacing: 1.5px;
+  margin-bottom: 18px;
+}
+
+/* Navigation buttons */
+
+.auth-layout .portal-navigation {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 10px;
+  width: 100%;
+}
+
+.auth-layout .portal-button {
+  width: 100%;
+  text-align: left;
+  background: transparent;
+  color: #dce8ee;
+  border: none;
+  padding: 16px;
+  margin: 0;
+  font-size: 15px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.auth-layout .portal-button:hover {
+  background: #20475b;
+}
+
+.auth-layout .portal-button.active {
+  background: #087e83;
+  color: white;
+  font-weight: 600;
+}
+
+.sidebar-footer {
+  margin-top: auto;
+  padding-top: 40px;
+  color: #a9bfcc;
+  font-size: 12px;
+}
+
+/* Right-side login section */
+
+.auth-content {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 40px;
+}
+
+.auth-card {
+  background: #ffffff;
+  width: 100%;
+  max-width: 470px;
+  padding: 40px;
+  border-radius: 18px;
+  box-shadow: 0 10px 40px rgba(16, 46, 64, 0.08);
+}
+
+.auth-avatar {
+  width: 65px;
+  height: 65px;
+  background: #e1f4f3;
+  color: #087e83;
+  border-radius: 50%;
+  margin: 0 auto 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 28px;
+  font-weight: bold;
+}
+
+.auth-card h1 {
+  font-size: 27px;
+  text-align: center;
+  color: #102e40;
+  margin-bottom: 10px;
+}
+
+.auth-subtitle {
+  text-align: center;
+  color: #64748b;
+  font-size: 14px;
+  margin-bottom: 30px;
+}
+
+/* Form styling */
+
+.auth-card form {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  width: 100%;
+}
+
+.auth-card label {
+  display: block;
+  color: #334155;
+  font-size: 14px;
+  font-weight: 500;
+  width: 100%;
+  margin: 0;
+}
+
+.auth-card input {
+  display: block;
+  width: 100%;
+  padding: 14px;
+  background: white;
+  color: #102e40;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  font-size: 14px;
+  outline: none;
+  margin: 8px 0 0;
+}
+
+.auth-card input:focus {
+  border-color: #087e83;
+  box-shadow: 0 0 0 3px rgba(8, 126, 131, 0.1);
+}
+
+/* Submit button */
+
+.auth-card .auth-submit {
+  width: 100%;
+  background: #087e83;
+  color: white;
+  padding: 15px;
+  border: none;
+  border-radius: 8px;
+  margin: 10px 0 0;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.auth-card .auth-submit:hover {
+  background: #06686c;
+}
+
+.auth-layout button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* Error messages */
+
+.auth-card .error {
+  background: #fef2f2;
+  color: #b91c1c;
+  border: 1px solid #fecaca;
+  border-radius: 8px;
+  padding: 12px;
+  margin-bottom: 15px;
+  font-size: 14px;
+}
+
+/* Mobile responsive design */
+
+@media (max-width: 768px) {
+  .auth-layout {
+    flex-direction: column;
+  }
+
+  .auth-sidebar {
+    width: 100%;
+    padding: 20px;
+  }
+
+  .auth-layout .brand {
+    margin-bottom: 20px;
+  }
+
+  .auth-layout .portal-navigation {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .sidebar-footer {
+    display: none;
+  }
+
+  .auth-content {
+    padding: 20px;
+  }
+
+  .auth-card {
+    padding: 25px;
+  }
+}
+
+/* ===================================
+   ADMIN EMPLOYEE REGISTRATION REQUESTS
+=================================== */
+
+/* Fix invisible text inside notification panel */
+
+header article {
+  background: #ffffff;
+  color: #172b40 !important;
+  border: 1px solid #dbe5eb;
+  border-radius: 12px;
+  padding: 20px;
+  margin: 12px 0;
+}
+
+/* Employee request headings */
+
+header article h1,
+header article h2,
+header article h3,
+header article h4 {
+  color: #102e40 !important;
+  font-weight: 600;
+}
+
+/* Employee name and email visibility */
+
+header article p,
+header article span,
+header article strong,
+header article small,
+header article label {
+  color: #334155 !important;
+  overflow-wrap: anywhere;
+}
+
+/* Employee request cards */
+
+header article article {
+  background: #f8fafc;
+  border: 1px solid #dbe5eb;
+  border-radius: 10px;
+  padding: 18px;
+  margin: 12px 0;
+}
+
+/* Keep button text visible */
+
+header article button {
+  color: #ffffff !important;
+  font-size: 14px;
+  font-weight: 500;
+  padding: 10px 18px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+/* Notification panel spacing */
+
+header nav {
+  min-width: 0;
+  max-width: 100%;
+}
+
+/* Mobile responsive design */
+
+@media (max-width: 768px) {
+  header {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  header nav {
+    width: 100%;
+  }
+
+  header article {
+    width: 100%;
+    padding: 15px;
+  }
+
+  header article button {
+    margin: 5px;
+  }
+}
