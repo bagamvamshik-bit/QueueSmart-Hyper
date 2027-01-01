@@ -2,6 +2,14 @@
 
 QueueSmart Hyper is a MERN-stack digital queue management application for a campus or institutional service desk. It allows customers to register and generate service tokens, employees to process the FIFO queue, and administrators to manage employees, services, counters, and analytics.
 
+## Live Demo and Project Links
+
+- **Live application:** https://queuesmart-frontend.onrender.com
+- **Backend API:** https://queuesmart-hyper-backend.onrender.com
+- **Public GitHub repository:** https://github.com/bagamvamshik-bit/QueueSmart-Hyper
+
+The frontend and backend were successfully deployed to Render on 1 January 2027, as reported by the developer. The screenshots below show the deployed application. The repository is public. Live endpoint availability may vary.
+
 ## Problem Statement
 
 Manual queues can cause overcrowding, unclear token positions, duplicate records, and inconsistent service tracking. QueueSmart Hyper provides a shared digital queue, live updates, role-based access, and visible waiting estimates to improve the customer and staff experience.
@@ -67,6 +75,7 @@ The frontend sends authenticated REST requests with a bearer token and maintains
 ```text
 QueueSmart/
 |-- README.md
+|-- screenshots/    # Application demonstration images
 |-- backend/
 |   |-- .env.example
 |   |-- models.js
@@ -287,8 +296,8 @@ The login limiter is application-memory state, so it is suitable for a single-pr
 - Customer history is limited to the latest 100 records.
 - Analytics aggregate all tickets currently stored in the database.
 - The generated QR code uses the configured frontend URL, so a `localhost` URL is not accessible from another device.
-- No deployment link or live-server status is claimed.
-- Screenshot and demonstration assets are not yet included.
+- Hosting on Render may experience cold starts on free instances.
+- Full production load, concurrency and security testing remain future work.
 
 ## Automated Tests
 
@@ -316,9 +325,9 @@ cd frontend
 npm run build
 ```
 
-No deployment link or live-server status is claimed in this document.
+These are previously reported development results, not a newly executed test run.
 
-## CodeZero AI Usage
+## Code0 AI Development Experience
 
 The following AI-assisted activities occurred during this project's development and are documented without inventing additional outcomes.
 
@@ -368,7 +377,7 @@ The following AI-assisted activities occurred during this project's development 
 
 **AI verification:** Backend syntax was checked and the complete backend test suite passed after the route was added.
 
-**Independent developer verification:** Manual HTTP verification of `GET /` and manual browser/API verification of unchanged routes are pending.
+**Independent developer verification:** The developer reported opening the deployed root URL and receiving the successful API status response. Regression testing of all other routes remains pending.
 
 ### 4. Queue edge-case and test review
 
@@ -388,7 +397,7 @@ The following AI-assisted activities occurred during this project's development 
 
 **AI verification:** Queue source was reviewed, the implementation changes were inspected, and the complete backend suite was reported as passing 11 tests with 0 failures.
 
-**Independent developer verification:** Manual verification of token generation, duplicate-ticket prevention, FIFO calling, completion, skipping, cancellation, and live queue behavior is pending.
+**Independent developer verification:** The developer reported successful token generation. The supplied screenshots show generated tokens, duplicate-ticket rejection, queue positions and ticket history. Full end-to-end testing of FIFO calling, completion, skipping and cancellation remains pending.
 
 ### 5. Technical assessment README
 
@@ -398,59 +407,74 @@ The following AI-assisted activities occurred during this project's development 
 
 **AI verification:** The README content was checked against backend routes, frontend scripts, environment examples, models, and the observed test/build results.
 
-**Independent developer verification:** Manual review of the final repository, screenshots, public repository link, and demonstration links is pending.
+**Independent developer verification:** The public repository and its README have been checked; the supplied screenshots were inspected and added. The developer reported successful deployment and login workflows. A fresh live regression test remains pending.
 
-## Screenshot Sections
+## Cloud deployment
 
-No screenshots were captured during the AI-assisted activities documented above. Add screenshots locally under an assessment-specific folder if required.
+Frontend: Render Static Site, root `frontend`, build `npm install && npm run build`, publish `dist`. Set `VITE_API_URL` to the backend URL above.
 
-### Customer Portal
+Backend: Render Web Service, root `backend`, build `npm install`, start `npm start`. Configure MongoDB Atlas connection and backend secrets privately. Set `CLIENT_ORIGIN` to the deployed frontend URL. Render supplies the listening port. Do not commit real credentials.
 
-```text
-Screenshot not yet supplied.
-```
+During deployment, the MongoDB connection string and administrator startup configuration were corrected. After configuration, the user reported successful backend deployment and customer registration on the deployed frontend.
 
-### Employee Portal
+## Manual verification and evidence
 
-```text
-Screenshot not yet supplied.
-```
+| Workflow | Evidence / status |
+|---|---|
+| Login page | Screenshot 1 |
+| Customer registration and login | User reported success; dashboard shown |
+| Generate tokens | Screenshot 3: Q-1 and Q-2 |
+| Duplicate active token rejection | Screenshot 2 shows rejection message |
+| Queue and history | Screenshots 4 and 9 show waiting tickets |
+| Employee request | Screenshot 5 shows pending request and approval controls |
+| Employee login | Screenshot 8 shows employee dashboard |
+| Service and counter management | Screenshot 6 shows controls; creation not independently tested |
+| QR feature | Screenshot 7 shows QR; scan not independently tested |
+| Call next, complete, skip, cancel | Implemented in backend; full end-to-end execution not evidenced |
+| API and database | User reported live backend status and successful registration; source reviewed, no new API/database integration tests run |
 
-### Administrator Portal
+Independent review of the supplied server source confirms role checks, employee approval migration, failed-login tracking, secret validation, duplicate-ticket lookup, FIFO assignment and ticket status transitions. The queue helper and test files were not supplied for a new independent execution; the 11/11 result is from the existing README.
 
-```text
-Screenshot not yet supplied.
-```
+## Application screenshots
 
-### Live Queue
+Actual deployed application screenshots supplied by the developer. Personal identifiers are masked where visible. No Code0 screenshots were supplied; its activities are documented from the pasted development record.
 
-```text
-Screenshot not yet supplied.
-```
+### Figure 1. Customer login and portal navigation
 
-## Known Limitations
+![Customer login and portal navigation](screenshots/01-login.jpg)
 
-- Estimated waiting times may differ from actual service times.
-- Login rate limiting uses in-memory storage and resets when the backend restarts.
-- Multi-instance deployment requires a shared rate-limiting mechanism such as Redis.
-- Real-time queue updates depend on an active network connection.
-- Final regression testing after the latest improvements is pending.
+### Figure 2. Customer dashboard and duplicate-token rejection
 
-## Independent Developer Verification
+![Customer dashboard and duplicate-token rejection](screenshots/02-customer-dashboard.jpg)
 
-The developer manually verified the following workflows:
+### Figure 3. Generated tokens Q-1 and Q-2, positions and estimates
 
-- Customer registration and login.
-- Employee registration and login.
-- Administrator login.
-- Employee approval and rejection.
-- Token generation and queue management.
-- MongoDB data storage.
-- Backend API status response.
-- GitHub repository contents.
+![Generated tokens Q-1 and Q-2, positions and estimates](screenshots/03-active-tokens.jpg)
 
-Code0 reported 11 automated tests passing with zero failures
-and a successful frontend production build.
+### Figure 4. Customer live queue and token history
 
-Final manual regression testing and deployed application
-verification are pending.
+![Customer live queue and token history](screenshots/04-live-queue.jpg)
+
+### Figure 5. Administrator employee approval request
+
+![Administrator employee approval request](screenshots/05-admin-approval.jpg)
+
+### Figure 6. Administrator service and counter management
+
+![Administrator service and counter management](screenshots/06-admin-management.jpg)
+
+### Figure 7. QR join feature and analytics area
+
+![QR join feature and analytics area](screenshots/07-qr.jpg)
+
+### Figure 8. Employee dashboard and service counters
+
+![Employee dashboard and service counters](screenshots/08-employee.jpg)
+
+### Figure 9. Employee live queue and history
+
+![Employee live queue and history](screenshots/09-employee-queue.jpg)
+
+## Conclusion
+
+QueueSmart Hyper demonstrates a deployed MERN queue-management workflow with digital tokens, role-based portals, live updates and administrative controls. The reported automated tests and supplied screenshots support the core implementation; remaining end-to-end and production checks are identified above.
