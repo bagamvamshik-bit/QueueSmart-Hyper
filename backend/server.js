@@ -11,7 +11,11 @@ const crypto = require('crypto');
 
 const { Server } = require('socket.io');
 const { User, Service, Ticket, Counter } = require('./models');
-const { estimate } = require('./queue');
+const {
+  estimate,
+  averageCompletionMinutes,
+  fifoWaitingTickets
+} = require('./queue');
 
 // Application configuration
 
@@ -40,6 +44,48 @@ const change = () => io.emit('queue:changed');
 
 const employeeChange = () =>
   io.to('admins').emit('employees:changed');
+
+// Login attempt limiting
+
+const loginAttempts = new Map();
+const LOGIN_WINDOW_MS = 15 * 60 * 1000;
+const LOGIN_MAX_ATTEMPTS = 5;
+
+const pruneLoginAttempts = () => {
+  const now = Date.now();
+
+  for (const [key, record] of loginAttempts) {
+    if (record.resetAt <= now) {
+      loginAttempts.delete(key);
+    }
+  }
+};
+
+const loginRateLimit = (q, s, next) => {
+  pruneLoginAttempts();
+
+  const email =
+    typeof q.body?.email === 'string'
+      ? q.body.email.trim().toLowerCase()
+      : '';
+
+  const key = `${q.ip}:${email}`;
+  const now = Date.now();
+  const record = loginAttempts.get(key);
+
+  if (!record || record.resetAt <= now) {
+    loginAttempts.set(key, {
+      count: 0,
+      resetAt: now + LOGIN_WINDOW_MS
+    });
+  } else if (record.count >= LOGIN_MAX_ATTEMPTS) {
+    return fail(s, 429, 'Too many login attempts');
+  }
+
+  next();
+};
+
+setInterval(pruneLoginAttempts, 60 * 1000).unref();
 
 // Authentication middleware
 
@@ -314,7 +360,7 @@ app.post(
 // COMMON LOGIN
 // =====================================
 
-app.post('/api/login', wrap(async (q, s) => {
+app.post('/api/login', loginRateLimit, wrap(async (q, s) => {
 
   const { email, password, role } = q.body;
 
@@ -333,12 +379,34 @@ app.post('/api/login', wrap(async (q, s) => {
     email: email.trim().toLowerCase()
   });
 
-  if (
-    !user ||
-    !await bcrypt.compare(password, user.hash)
-  ) {
+  if (!user) {
+    const key = `${q.ip}:${email.trim().toLowerCase()}`;
+    const record = loginAttempts.get(key);
+
+    if (record) {
+      record.count++;
+    }
+
     return fail(s, 401, 'Invalid email or password');
   }
+
+  const passwordMatches =
+    await bcrypt.compare(password, user.hash);
+
+  if (!passwordMatches) {
+    const key = `${q.ip}:${email.trim().toLowerCase()}`;
+    const record = loginAttempts.get(key);
+
+    if (record) {
+      record.count++;
+    }
+
+    return fail(s, 401, 'Invalid email or password');
+  }
+
+  loginAttempts.delete(
+    `${q.ip}:${email.trim().toLowerCase()}`
+  );
 
   if (role !== undefined && role !== user.role) {
     return fail(
@@ -577,9 +645,7 @@ app.get('/api/queue', auth(), wrap(async (q, s) => {
     }
   }).sort({ number: 1 }).lean();
 
-  const waiting = rows.filter(
-    t => t.status === 'waiting'
-  );
+  const waiting = fifoWaitingTickets(rows);
 
   const active = rows.length - waiting.length;
 
@@ -591,18 +657,7 @@ app.get('/api/queue', auth(), wrap(async (q, s) => {
     status: 'completed'
   }).select('startedAt endedAt').lean();
 
-  const avg = done.length
-    ? Math.max(
-      1,
-      Math.round(
-        done.reduce(
-          (a, t) =>
-            a + (t.endedAt - t.startedAt) / 60000,
-          0
-        ) / done.length
-      )
-    )
-    : 5;
+  const avg = averageCompletionMinutes(done);
 
   const tickets = rows.map(t => ({
 
@@ -687,6 +742,20 @@ app.post(
 
     if (!service) {
       return fail(s, 400, 'Select an active service');
+    }
+
+    const activeTicket = await Ticket.findOne({
+      owner: q.user.id,
+      service: service.name,
+      status: { $in: ['waiting', 'serving'] }
+    }).select('_id');
+
+    if (activeTicket) {
+      return fail(
+        s,
+        409,
+        'An active ticket already exists for this service'
+      );
     }
 
     const seq = await Counter.findOneAndUpdate(
@@ -933,6 +1002,14 @@ app.get(
 // ERROR HANDLING
 // =====================================
 
+app.get('/', (q, s) => {
+  s.json({
+    application: 'QueueSmart Hyper',
+    message: 'QueueSmart Backend API is running successfully',
+    status: 'active'
+  });
+});
+
 app.use((q, s) => {
   fail(s, 404, 'API endpoint not found');
 });
@@ -980,6 +1057,40 @@ async function start() {
     }
   }
 
+  const jwtSecret = process.env.JWT_SECRET;
+
+  if (
+    jwtSecret === 'replace-with-a-long-random-secret' ||
+    jwtSecret.trim().length < 32
+  ) {
+    throw Error('JWT_SECRET must be at least 32 characters');
+  }
+
+  const adminPassword = process.env.ADMIN_PASSWORD;
+
+  if (
+    adminPassword === 'replace-with-a-strong-password' ||
+    adminPassword.length < 8 ||
+    Buffer.byteLength(adminPassword, 'utf8') > 72
+  ) {
+    throw Error(
+      'ADMIN_PASSWORD must be 8-72 bytes and not use the example placeholder'
+    );
+  }
+
+  const employeeInviteCode =
+    process.env.EMPLOYEE_INVITE_CODE;
+
+  if (
+    employeeInviteCode ===
+      'replace-with-a-long-random-invite-code' ||
+    employeeInviteCode.trim().length < 16
+  ) {
+    throw Error(
+      'EMPLOYEE_INVITE_CODE must be at least 16 characters'
+    );
+  }
+
   await mongoose.connect(process.env.MONGO_URI);
 
   console.log('MongoDB connected successfully');
@@ -988,10 +1099,11 @@ async function start() {
 
   await User.updateMany(
     {
+      role: 'employee',
       approvalStatus: { $exists: false }
     },
     {
-      $set: { approvalStatus: 'approved' }
+      $set: { approvalStatus: 'pending' }
     }
   );
 
